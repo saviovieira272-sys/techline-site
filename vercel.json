@@ -4,13 +4,23 @@
   "redirects": [
     {
       "source": "/",
-      "has": [{ "type": "host", "value": "techline-site-lrxe.vercel.app" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "techline-site-lrxe.vercel.app"
+        }
+      ],
       "destination": "https://techline-site.vercel.app/",
       "permanent": true
     },
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "techline-site-lrxe.vercel.app" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "techline-site-lrxe.vercel.app"
+        }
+      ],
       "destination": "https://techline-site.vercel.app/:path*",
       "permanent": true
     }
@@ -18,19 +28,39 @@
   "headers": [
     {
       "source": "/img/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000, stale-while-revalidate=86400" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000, stale-while-revalidate=86400"
+        }
+      ]
     },
     {
-      "source": "/models/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000, stale-while-revalidate=86400" }]
+      "source": "/(f|fontes)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000, stale-while-revalidate=86400"
+        }
+      ]
     },
     {
       "source": "/assets/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
     },
     {
       "source": "/(favicon.png|apple-touch-icon.png)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
+        }
+      ]
     }
   ]
 }

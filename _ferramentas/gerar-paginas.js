@@ -190,15 +190,26 @@ const PAGES = [
 
 const STEPS = `<ol class="steps"><li>Você chama no WhatsApp e conta o problema.</li><li>Avaliamos o aparelho na loja, em casa ou à distância.</li><li>Passamos o preço. Só fazemos depois do seu OK.</li><li>Entregamos testado, com garantia de 30 dias em serviços selecionados.</li></ol>`;
 const TABLE = `<table><thead><tr><th>Serviço</th><th>Valor</th></tr></thead><tbody><tr><td>Formatação sem backup</td><td><b>R$ 100</b></td></tr><tr><td>Formatação com backup</td><td><b>R$ 110</b></td></tr><tr><td>Pacote completo (backup, vírus e otimização)</td><td><b>R$ 150</b></td></tr><tr><td>Visita técnica</td><td><b>R$ 50</b></td></tr><tr><td>Acesso remoto</td><td><b>R$ 45</b></td></tr><tr><td>Consultoria</td><td><b>R$ 30</b></td></tr><tr><td>Celular, videogame, SSD, limpeza e outros</td><td>sob consulta</td></tr></tbody></table><p class="dim">Valores iniciais, confirmados antes de qualquer serviço.</p>`;
+const LOGO = '<svg viewBox="86 126 556 608" aria-hidden="true"><path class="a" d="M250 128H482L639 285V352L582 388V305L463 185H266L144 308V552L88 497V290Z"/><path class="a" d="M294 266H437L532 361V442L411 323H316L195 440V361Z"/><path class="a" d="M286 399V517H422V409L475 455V548L442 580H226V442Z"/><path class="b" d="M88 497L232 641L189 682L88 580Z"/><path class="b" d="M582 507L639 526V580L490 732H245L229 714L270 675H467L582 560Z"/><path class="b" d="M321.500 421a41 41 0 1 0 82 0a41 41 0 1 0-82 0Z"/></svg>';
+// foto de cada página: arquivo em f/ e descrição
+const FOTOS = {
+  'loja-de-informatica-formiga-mg': ['fim-l', 'A logo da Techline montada com peças reais azuis e pretas'],
+  'conserto-de-celular-formiga-mg': ['foto-lcelular', 'Celular aberto em camadas'],
+  'manutencao-de-videogame-formiga-mg': ['foto-lvideogame', 'Controle de videogame desmontado em camadas'],
+  'montagem-de-pc-gamer-formiga-mg': ['foto-lcomputador', 'Cooler de computador branco com pás azuis'],
+  'upgrade-ssd-formiga-mg': ['foto-lcomputador', 'Cooler de computador branco com pás azuis']
+};
+const NOTEBOOK = ['foto-lsite', 'Notebook aberto sobre uma base azul'];
 const WA_SVG = '<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.7.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.2z"/></svg>';
 
 function page(p) {
   const url = `${SITE}/${p.slug}`;
+  const foto = FOTOS[p.slug] || NOTEBOOK;
   const others = PAGES.filter(o => o.slug !== p.slug);
   const body = p.sections.map(([h, html]) => `<section><div class="wrap"><h2>${h}</h2>${html === 'PASSOS' ? STEPS : html === 'TABELA' ? TABLE : html}</div></section>`).join('\n');
   const ld = [
     { '@context': 'https://schema.org', '@type': 'Service', name: p.service, serviceType: p.service, areaServed: [{ '@type': 'City', name: 'Formiga' }, { '@type': 'State', name: 'Minas Gerais' }], provider: { '@id': `${SITE}/#loja` }, url },
-    { '@context': 'https://schema.org', '@type': ['ComputerStore', 'LocalBusiness'], '@id': `${SITE}/#loja`, name: 'TechLine Informática', url: `${SITE}/`, telephone: '+55-37-99840-0037', image: `${SITE}/img/og-techline.jpg`, priceRange: 'R$ 30 - R$ 150', address: { '@type': 'PostalAddress', streetAddress: 'Rua Furnas, 310 - Jardim Alvorada', addressLocality: 'Formiga', addressRegion: 'MG', postalCode: '35572-100', addressCountry: 'BR' }, openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '18:00' }] },
+    { '@context': 'https://schema.org', '@type': ['ComputerStore', 'LocalBusiness'], '@id': `${SITE}/#loja`, name: 'TechLine Informática', url: `${SITE}/`, telephone: '+55-37-99840-0037', image: `${SITE}/img/og-techline-2.jpg`, priceRange: 'R$ 30 - R$ 150', address: { '@type': 'PostalAddress', streetAddress: 'Rua Furnas, 310 - Jardim Alvorada', addressLocality: 'Formiga', addressRegion: 'MG', postalCode: '35572-100', addressCountry: 'BR' }, openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '18:00' }] },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Início', item: `${SITE}/` }, { '@type': 'ListItem', position: 2, name: p.menu, item: url }] },
     { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }
   ];
@@ -212,35 +223,34 @@ function page(p) {
 <link rel="canonical" href="${url}">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="geo.region" content="BR-MG"><meta name="geo.placename" content="Formiga">
-<meta name="theme-color" content="#050A18">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:locale" content="pt_BR"><meta property="og:type" content="website"><meta property="og:site_name" content="TechLine Informática">
 <meta property="og:title" content="${esc(p.title)}"><meta property="og:description" content="${esc(p.desc)}"><meta property="og:url" content="${url}">
-<meta property="og:image" content="${SITE}/img/og-techline.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="${SITE}/img/og-techline-2.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Sora:wght@700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="/fontes/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 ${ld.map(o => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n')}
 </head>
 <body>
 <header><div class="wrap nav">
-  <a class="brand" href="/"><span><img src="/img/logo-simbolo.png" alt="" width="30" height="30"></span><b>TechLine</b></a>
-  <nav aria-label="Principal"><a href="/#vitrine">Vitrine 3D</a><a href="/loja-de-informatica-formiga-mg">A loja</a><a href="/#precos">Preços</a><a href="/#contato">Contato</a></nav>
+  <a class="brand" href="/">${LOGO}Techline</a>
+  <nav aria-label="Principal"><a href="/">Início</a><a href="/#loja">A loja</a><a href="/#precos">Preços</a><a href="/#contato">Contato</a></nav>
   <a class="btn btn-wa" href="${wa(p.msg)}" target="_blank" rel="noopener">WhatsApp</a>
 </div></header>
 <main>
-  <div class="hero"><div class="wrap">
+  <div class="hero"><div class="wrap duas"><div>
     <p class="crumbs"><a href="/">Início</a> / ${p.menu}</p>
     <h1>${p.h1}</h1>
     <p class="lead">${p.lead}</p>
     <div class="chips">${p.chips.map(c => `<span>${c}</span>`).join('')}</div>
-    <div class="cta"><a class="btn btn-wa" href="${wa(p.msg)}" target="_blank" rel="noopener">Pedir orçamento no WhatsApp →</a><a class="btn btn-ghost" href="/#vitrine">Ver a vitrine 3D</a></div>
-  </div></div>
+    <div class="cta"><a class="btn btn-wa" href="${wa(p.msg)}" target="_blank" rel="noopener">Pedir orçamento no WhatsApp</a></div>
+  </div><img class="foto" src="/f/${foto[0]}.webp" width="1440" height="810" alt="${foto[1]}"></div></div>
 ${body}
   <section><div class="wrap"><h2>Perguntas frequentes</h2>${p.faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></section>
   <section><div class="wrap contact">
-    <div><h2>Fale com a TechLine</h2><p>Assistência técnica de informática em Formiga, MG. Orçamento pelo WhatsApp, atendimento na loja, em casa ou remoto.</p><a class="btn btn-wa" href="${wa(p.msg)}" target="_blank" rel="noopener">Chamar no WhatsApp →</a></div>
-    <div class="card"><h3>Endereço e horário</h3><p>${ADDR}</p><p>Segunda a sexta, 9h às 18h</p><p>WhatsApp: <a href="https://wa.me/${WA}">(37) 99840-0037</a></p><p><a href="https://www.google.com/maps/dir/?api=1&amp;destination=${encodeURIComponent(ADDR)}" target="_blank" rel="noopener">Como chegar no Google Maps ↗</a></p></div>
+    <div><h2>Fale com a TechLine</h2><p>Assistência técnica de informática em Formiga, MG. Orçamento pelo WhatsApp, atendimento na loja, em casa ou remoto.</p><a class="btn btn-wa" href="${wa(p.msg)}" target="_blank" rel="noopener">Chamar no WhatsApp</a></div>
+    <div class="card"><h3>Endereço e horário</h3><p>${ADDR}</p><p>Segunda a sexta, 9h às 18h</p><p>WhatsApp: <a href="https://wa.me/${WA}">(37) 99840-0037</a></p><p><a href="https://www.google.com/maps/dir/?api=1&amp;destination=${encodeURIComponent(ADDR)}" target="_blank" rel="noopener">Como chegar no Google Maps</a></p></div>
   </div></section>
   <section><div class="wrap"><h2>Outros serviços em Formiga</h2><div class="links">${others.map(o => `<a href="/${o.slug}">${o.menu}<small>${esc(o.desc.split('.')[0])}</small></a>`).join('')}</div></div></section>
 </main>
