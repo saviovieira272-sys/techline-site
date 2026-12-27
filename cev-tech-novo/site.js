@@ -166,7 +166,7 @@ function quadro(a){const ag=a/1000,dt=Math.min(.05,ag-ant||.016);ant=ag;if(gl)qu
  requestAnimationFrame(quadro)}
 if(gl){P1=prog(VS,FS);P2=prog(VP,FP);const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
  mede();new ResizeObserver(mede).observe(palco);carrega();cv.addEventListener('webglcontextlost',e=>{e.preventDefault();location.hash||raiz.classList.add('parado')});if(!toque)addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1},{passive:true})}
-else{raiz.classList.add('parado');palco.classList.add('nt');filme.dataset.tom='escuro';atos[9].classList.add('on')}
+else{raiz.classList.add('parado');palco.classList.add('nt');filme.dataset.tom='escuro';atos[9].classList.add('on');const h=$('h2',atos[9]);h.textContent='CEV Tech';h.setAttribute('aria-level',1)}
 tom();requestAnimationFrame(quadro);
 window.CEV={ir:x=>{scrollTo({top:filme.offsetTop+x/FIM*(filme.offsetHeight-H),behavior:'instant'});t=x;if(x>8.8){tl=9;ligado=1}suja()},J,S};
 })();
