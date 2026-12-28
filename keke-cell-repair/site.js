@@ -65,7 +65,7 @@ function desenha(t){
   const h=IM.heroi,ir=sua(.34,1,t);let hx=CX,hy=CY;
   if(h&&t<1.6){ /* mergulho na placa sob a lente */
     const z=1+Math.pow(sua(0,1,t),1.6)*2.4,s=Math.max(W/h.i.width,(em?H*.82:H)/h.i.height),w=h.i.width*s,a=h.i.height*s,fx=.548,fy=.82;
-    let X0=em?W*.5-w*.63:Math.min(0,Math.max(W-w,(W-w)*.75)),Y0=em?-H*.01:(H-a)/2;X0=lim(X0,W-w,0);
+    let X0=em?W*.5-w*.63:Math.min(0,Math.max(W-w,(W-w)*mix(.3,.75,lin(1.4,1.7,W/H)))),Y0=em?-H*.01:(H-a)/2;X0=lim(X0,W-w,0);
     const px0=X0+w*fx,py0=Y0+a*fy;hx=mix(px0,CX,sua(0,1,t));hy=mix(py0,CY,sua(0,1,t));
     x.globalAlpha=1-ir*.86;x.drawImage(h.i,hx-w*fx*z,hy-a*fy*z,w*z,a*z);if(ir>0){x.globalAlpha=ir*(1-ir*.86);x.drawImage(h.b,hx-w*fx*z,hy-a*fy*z,w*z,a*z)}x.globalAlpha=1;
     const g=em?x.createLinearGradient(0,H*.38,0,H*.78):x.createLinearGradient(0,0,W*.66,0);g.addColorStop(0,em?'#0b0b0c00':'#0b0b0ce0');g.addColorStop(1,em?'#0b0b0c':'#0b0b0c00');x.fillStyle=g;x.fillRect(0,0,W,H);
