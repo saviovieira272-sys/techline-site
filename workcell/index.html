@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Workcell | Gravação a laser, assistência técnica e acessórios em Curitiba</title>
+<meta name="description" content="Veja a sua foto gravada a laser em copo, garrafa, chaveiro ou caneta antes de encomendar. Conserto de celular, tablet e notebook e acessórios no Pinheirinho, em Curitiba.">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#0b5cc0">
+<meta property="og:type" content="website"><meta property="og:title" content="Workcell | Sua foto, gravada no aço"><meta property="og:description" content="Coloque a sua foto e veja a gravação a laser acontecer. Pinheirinho, Curitiba."><meta property="og:image" content="https://workcell-cwb.vercel.app/i/capa.jpg"><meta property="og:locale" content="pt_BR">
+<link rel="icon" href="i/icone.svg" type="image/svg+xml"><link rel="preload" href="f/encode.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" as="image" href="i/copo-a.webp">
+<link rel="stylesheet" href="site.css"></head><body>
+<a class="pular" href="#pecas">Pular a abertura</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="colchetes"><path d="M0 80V70A70 70 0 0 1 70 0H255A70 70 0 0 1 325 70V80H288V72A35 35 0 0 0 253 37H72A35 35 0 0 0 37 72V80Z"/><path d="M0 228V238A70 70 0 0 0 70 308H255A70 70 0 0 0 325 238V228H288V236A35 35 0 0 1 253 271H72A35 35 0 0 1 37 236V228Z"/></g><g id="pontos"><circle cx="85" cy="79" r="24"/><circle cx="162.500" cy="79" r="24"/><circle cx="240" cy="79" r="24"/><circle cx="85" cy="154" r="24"/><circle cx="162.500" cy="154" r="24"/><circle cx="240" cy="154" r="24"/><circle cx="85" cy="229" r="24"/><circle cx="162.500" cy="229" r="24"/><circle cx="240" cy="229" r="24"/></g></defs></svg>
+<header class="topo"><a class="marca" href="#inicio" aria-label="Workcell, início"><svg viewBox="0 0 325 308" aria-hidden="true"><use href="#colchetes"/><use href="#pontos"/><path id="w" pathLength="1" d="M85 79V229L162.500 154L240 229V79"/></svg><b>WORKCELL</b></a>
+<nav aria-label="Seções"><a href="#grave">Gravação</a><a href="#conserto">Assistência</a><a href="#acessorios">Acessórios</a><a href="#loja">A loja</a></nav>
+<button class="bt claro pq" type="button" data-zap="Olá! Vim pelo site da Workcell e quero um orçamento."><span>Chamar no&nbsp;</span>WhatsApp</button></header>
+<main>
+<section class="filme" id="inicio"><div class="palco"><canvas id="tela" aria-hidden="true"></canvas>
+<div class="ato" data-a="-1,.62"><h1>Sua foto, gravada no aço.</h1><p>Copos, garrafas, canetas e presentes gravados a laser no Pinheirinho, em Curitiba. No mesmo balcão, o conserto do seu celular.</p><div class="botoes"><a class="bt claro" href="#grave">Testar com a minha foto</a><a class="bt linha" href="#conserto">Preciso de um conserto</a></div></div>
+<div class="ato" data-a=".86,2.05"><h2>O laser tira a tinta e o aço aparece.</h2><p>Cada toque de luz descobre um pontinho prateado. Milhares deles viram um rosto.</p></div>
+<div class="ato" data-a="2.25,3.0"><h2>Avô e neta, agora no copo de todo dia.</h2><p>Mande a foto e o tema pelo WhatsApp. A arte é preparada na loja.</p></div>
+<div class="ato" data-a="3.6,4.75"><h2>O laser também cuida do seu celular.</h2><p>Quando o vidro de trás quebra, é ele que solta os cacos, sem riscar o resto do aparelho.</p></div>
+<div class="ato" data-a="5.1,9"><h2>Vidro novo no lugar.</h2><p>Troca de vidro traseiro a laser, feita aqui na Workcell.</p><div class="botoes"><button class="bt claro" type="button" data-zap="Olá! Quero um orçamento para trocar o vidro traseiro do meu celular.">Pedir orçamento do vidro</button></div></div>
+<div class="fixas" aria-hidden="true"><img src="i/copo-b.webp" alt="" loading="lazy" width="525" height="1030"><img src="i/tel-novo.webp" alt="" loading="lazy" width="525" height="1030"></div>
+</div></section>
+
+<section class="pecas" id="pecas"><div class="cab"><h2>Do presente de casamento à sacola da sua loja</h2><p>Role devagar: a luz passa e a gravação fica. Toque em uma peça para testar com a sua foto ou o seu nome.</p></div>
+<div class="mesa" id="mesa"></div></section>
+
+<section class="grave" id="grave"><div class="vitrine"><canvas id="peca" width="864" height="1152" role="img" aria-label="Prévia da gravação a laser na peça escolhida"></canvas><p class="dica">Arraste para posicionar a foto</p></div>
+<div class="mesa-ctl"><h2>Veja a sua foto gravada</h2><p>Escolha a peça, coloque a foto e assista ao laser trabalhar. O Caramelo está só guardando o lugar.</p>
+<fieldset class="tipos"><legend>Peça</legend><div id="tipos"></div></fieldset>
+<div class="foto-l"><label class="bt azul" for="foto">Escolher a minha foto<input id="foto" type="file" accept="image/*"></label><button class="lk" type="button" id="semfoto">Gravar só o texto</button></div>
+<label class="cp">Nome ou frase curta<input id="nome" maxlength="28" autocomplete="off" placeholder="Opcional"></label>
+<div class="reg"><label>Tamanho da foto<input id="zoom" type="range" min="1" max="3" step=".01" value="1"></label><label>Contraste<input id="contraste" type="range" min=".6" max="2" step=".01" value="1.1"></label></div>
+<div class="botoes"><button class="bt claro" type="button" id="envia">Pedir orçamento desta peça</button><button class="bt linha" type="button" id="salva">Salvar a prévia</button></div>
+<p class="nota">A sua foto não sai deste aparelho. Salve a prévia e anexe na conversa do WhatsApp. É uma simulação: a arte final é preparada pela loja.</p></div></section>
+
+<section class="conserto" id="conserto"><div class="painel9"><svg viewBox="0 0 325 308" aria-hidden="true"><use href="#colchetes"/><polyline id="traco"/></svg><div id="nove" class="demo" role="group" aria-label="Escolha o que precisa de conserto"></div></div>
+<div class="txt9"><h2>Ligue os pontos do que quebrou.</h2><p>Os nove pontos da nossa marca viram nove consertos. Toque ou arraste de um ponto ao outro, como no desenho de desbloqueio.</p>
+<form id="fcons"><p class="esc" id="esc" role="status">Nenhum ponto ligado ainda.</p><label class="cp">Qual é o aparelho?<input name="aparelho" autocomplete="off" placeholder="Ex.: iPhone 13, Galaxy A54"></label><div class="botoes"><button class="bt claro">Enviar para o técnico</button><button class="lk" type="button" id="limpa">Apagar o desenho</button></div></form></div></section>
+
+<section class="bancada"><img src="i/bancada.webp" width="1280" height="714" loading="lazy" alt="Bancada vista de cima: mãos com luvas pretas consertam um celular aberto sobre uma manta azul"><div><h2>Marque o horário e conserte na hora.</h2><ul><li><b>Celulares, tablets e notebooks.</b> Tela, bateria, conector de carga, placa, câmeras e vidro traseiro.</li><li><b>iPhone sem mensagem de peça trocada.</b> O chip da peça original é transferido para a nova.</li><li><b>Reparo com garantia.</b> Pergunte o prazo do seu conserto ao marcar.</li></ul><button class="bt azul" type="button" data-zap="Olá! Quero marcar um horário para consertar o meu aparelho.">Marcar um horário</button></div></section>
+
+<section class="acess" id="acessorios"><div class="cab"><h2>E já sai com o celular protegido.</h2><p>Capas, películas, som, carga e setup, para ver e levar na hora. Também temos celulares novos e seminovos.</p></div>
+<div class="fita" tabindex="0" role="region" aria-label="Acessórios da loja" id="fita"></div></section>
+
+<section class="loja" id="loja"><h2>Av. Winston Churchill, 2536</h2><p class="bairro">Pinheirinho, Curitiba, PR</p>
+<div class="dados"><a class="bt azul" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Winston+Churchill+2536+Pinheirinho+Curitiba" target="_blank" rel="noopener">Abrir no mapa</a><button class="bt escuro" type="button" data-zap="Olá! Vim pelo site da Workcell e quero falar com um atendente.">WhatsApp (41) 99779-5620</button><a class="lk" href="https://www.instagram.com/workcell_cwb/" target="_blank" rel="noopener">@workcell_cwb no Instagram</a></div></section>
+</main>
+<footer><svg viewBox="0 0 325 308" aria-hidden="true"><use href="#colchetes"/><use href="#pontos"/><path pathLength="1" d="M85 79V229L162.500 154L240 229V79"/></svg><b>WORKCELL</b><p>Assistência, acessórios e gravações a laser</p><p class="proposta">Proposta de site criada pela <a href="https://techline-site.vercel.app" target="_blank" rel="noopener">Techline</a>. Fotos ilustrativas. <a href="painel">Ver o painel de pedidos</a></p></footer>
+<script>window.CLIENTE={id:'workcell',nome:'Workcell',zap:'5541997795620'}</script><script src="nucleo.js"></script><script src="site.js" defer></script></body></html>
