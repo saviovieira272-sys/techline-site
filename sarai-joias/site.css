@@ -336,3 +336,4 @@ dialog.busca{position:fixed;inset:0 0 auto;width:100vw;max-height:88dvh;overflow
 
 @media(prefers-reduced-motion:reduce){.voa path{stroke-dashoffset:0}}
 .hero h1{max-width:7.6em}
+@media(max-width:1000px){.voa{display:none}}
