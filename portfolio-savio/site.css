@@ -16,7 +16,7 @@ header>*{pointer-events:auto}
 .marca img{background:#fff;border-radius:50%;padding:4px}
 .falar{font-weight:600;min-height:44px;display:flex;align-items:center}
 /* mapa da parede: cada retângulo é uma tela */
-#mapa{display:grid;gap:4px;position:absolute;left:50%;top:14px;transform:translateX(-50%)}
+#mapa{display:grid;gap:4px;position:absolute;left:50%;top:8px;transform:translateX(-50%)}
 #mapa button{appearance:none;color:inherit;border:0;padding:0;width:30px;height:10px;background:currentColor;opacity:.28;cursor:pointer;transition:opacity .2s}
 #mapa button:hover{opacity:.7}#mapa button[aria-current=true]{opacity:1}
 
