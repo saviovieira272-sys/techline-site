@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Portfólio do Sávio</title>
+<meta name="claude:search" content="Portfólio de sites, sistema, vídeos e artes feitos pelo Sávio, da Techline. Uma parede de telas ligadas: ao rolar, a câmera entra em cada trabalho e mostra a gravação do site no computador e no celular. No fim, a pessoa escreve o nome do negócio e abre a conversa no WhatsApp.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Sites que dão vontade de mexer. Trabalhos do Sávio, da Techline.">
+<meta property="og:title" content="Portfólio do Sávio, da Techline">
+<meta property="og:description" content="Sites que dão vontade de mexer. Role para entrar em cada um.">
+<meta property="og:image" content="https://portfolio-savio.vercel.app/i/capa.jpg">
+<meta property="og:url" content="https://portfolio-savio.vercel.app">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="i/logo.png">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="pular" href="#seu">Pular para o contato</a>
+<header>
+  <a href="#topo" class="marca"><img src="i/logo.png" alt="" width="34" height="34">Sávio, da Techline</a>
+  <nav id="mapa" aria-label="Trabalhos"></nav>
+  <a class="falar" href="https://wa.me/5537998400037?text=Ol%C3%A1%2C%20S%C3%A1vio!%20Vi%20o%20seu%20portf%C3%B3lio.">WhatsApp</a>
+</header>
+<main>
+  <section id="topo" class="filme" aria-label="Trabalhos">
+    <div class="palco">
+      <div class="mundo" id="mundo"></div>
+      <div class="abre" id="abre">
+        <h1>Sites que dão vontade de mexer</h1>
+        <p>Sou o Sávio, da Techline. Estes são os meus melhores trabalhos. Role para entrar em cada tela.</p>
+      </div>
+      <div id="legendas"></div>
+    </div>
+  </section>
+  <section id="seu">
+    <div class="vazia" id="previa" aria-hidden="true"><b id="previaNome">Seu negócio</b><span>Escreva o nome e veja mudar</span></div>
+    <form id="pedido">
+      <h2>Como se chama o seu negócio?</h2>
+      <label for="negocio">Nome do negócio</label>
+      <input id="negocio" maxlength="40" autocomplete="organization" placeholder="Ex.: Padaria da Praça">
+      <label for="faz">O que você vende ou faz</label>
+      <input id="faz" maxlength="80" placeholder="Ex.: pães, bolos e café da manhã">
+      <fieldset><legend>De qual trabalho você mais gostou?</legend><div id="gostei"></div></fieldset>
+      <p id="msg" aria-live="polite"></p>
+      <a class="botao" id="enviar" href="https://wa.me/5537998400037">Abrir no WhatsApp</a>
+    </form>
+  </section>
+</main>
+<footer>
+  <p><a href="https://wa.me/5537998400037">(37) 99840-0037</a><a href="https://www.instagram.com/techline._">@techline._</a><a href="https://techline-site.vercel.app">Site da Techline</a></p>
+  <p>As propostas foram criadas para apresentação e não são os sites oficiais das marcas, que pertencem aos seus donos. Algumas imagens são ilustrativas.</p>
+</footer>
+<dialog id="cine"><button type="button" id="fechar">Fechar</button><video id="filmeSom" controls playsinline preload="none"></video></dialog>
+<noscript><style>.filme{height:auto!important}.palco{position:static!important;height:auto!important}.abre{position:static!important}</style></noscript>
+<script src="trabalhos.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
