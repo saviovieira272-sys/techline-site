@@ -1,4 +1,4 @@
-import{$,$$,h,api,guarda,avisa,veste,cod}from'./base.js';import{desenha,camadas}from'./pilha.js';import{reais,confere,ofertas,PAGAR}from'./regras.js';
+import{$,$$,h,api,guarda,avisa,vesteLoja,escuro,cod}from'./base.js';import{desenha,camadas}from'./pilha.js';import{reais,confere,ofertas,PAGAR}from'./regras.js';
 const slug=location.pathname.split('/').filter(Boolean)[1]||'',K='vj:'+slug,app=$('#app');let L,d,sac=[],vistas=[],aceitas=[],uid=cod()+cod();
 const X=()=>{const s=h('span');s.innerHTML='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3l14 14M17 3 3 17" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>';return s.firstChild};
 const salva=()=>guarda.poe(K,{sac,vistas,aceitas,uid,quando:Date.now()}),acha=(l,id)=>l.find(x=>x.id===id),conta=i=>{try{return confere(d,i)}catch(e){return{erro:e.message,total:0,ops:[],nome:acha(d.produtos,i.p)?.nome||'Item'}}};
@@ -7,11 +7,11 @@ const abreD=(classe,...f)=>{const x=h('dialog',{class:classe,onclose:()=>x.remov
 const aPartir=p=>{let m=p.preco,v=false;for(const gid of p.grupos){const g=acha(d.grupos,gid);if(g?.min>0){const o=g.opcoes.filter(o=>o.ativo).map(o=>o.preco).sort((a,b)=>a-b);if(o.length&&o.at(-1)!==o[0])v=true;m+=g.regra==='maior'?(o[g.min-1]||0):(o[0]||0)*g.min}}return(v?'a partir de ':'')+reais(m)};
 
 async function inicio(){try{L=await api('loja',{loja:slug})}catch(e){app.replaceChildren(h('div',{class:'vazia'},h('h1',{},'Não abriu'),h('p',{},e.message),h('button',{class:'bt',onclick:()=>location.reload()},'Tentar de novo')));return}
-  d=L.dados;veste(d.cor);document.title=d.nome+', cardápio';const g=guarda.le(K);if(g&&Date.now()-g.quando<864e5){sac=g.sac.filter(i=>acha(d.produtos,i.p));vistas=g.vistas;aceitas=g.aceitas;uid=g.uid}pinta();if(L.demo)setInterval(atualiza,4000);else setInterval(atualiza,60000)}
+  d=L.dados;vesteLoja(d);document.title=d.nome+', cardápio';const g=guarda.le(K);if(g&&Date.now()-g.quando<864e5){sac=g.sac.filter(i=>acha(d.produtos,i.p));vistas=g.vistas;aceitas=g.aceitas;uid=g.uid}pinta();if(L.demo)setInterval(atualiza,4000);else setInterval(atualiza,60000)}
 /* preço, foto e item esgotado mudam sem recarregar */
-async function atualiza(){if(document.hidden)return;try{const n=await api('loja',{loja:slug});if(JSON.stringify(n.dados)===JSON.stringify(L.dados))return;L=n;d=n.dados;veste(d.cor);if(!$('dialog[open]'))pinta();else $$('dialog').at(-1).addEventListener('close',pinta,{once:true})}catch{}}
+async function atualiza(){if(document.hidden)return;try{const n=await api('loja',{loja:slug});if(JSON.stringify(n.dados)===JSON.stringify(L.dados))return;L=n;d=n.dados;vesteLoja(d);if(!$('dialog[open]'))pinta();else $$('dialog').at(-1).addEventListener('close',pinta,{once:true})}catch{}}
 
-function pinta(){const destaque=d.produtos.find(p=>p.base.length&&p.ativo),y=scrollY;app.replaceChildren(
+function pinta(){if(escuro(d))return pintaNoite();const destaque=d.produtos.find(p=>p.base.length&&p.ativo),y=scrollY;app.replaceChildren(
   h('header',{class:'capa'},d.logo&&h('div',{class:'topo'},h('img',{src:d.logo,alt:''})),h('h1',{style:d.logo?'margin-top:14px':''},d.nome),d.frase&&h('p',{class:'frase'},d.frase),destaque?h('div',{class:'palco'},h('div')):h('div',{class:'sem'})),
   h('div',{class:'info'},h('b',{class:d.aberta?'on':'off'},d.aberta?'Aberto agora':d.abre?'Fechado. Abre '+d.abre:'Fechado no momento'),d.entrega.ativa&&d.entrega.tempo&&h('span',{},'Entrega em '+d.entrega.tempo),d.entrega.minimo>0&&h('span',{},'Mínimo '+reais(d.entrega.minimo)),d.entrega.retirada&&h('span',{},'Retirada no balcão')),
   h('nav',{class:'abas','aria-label':'Categorias'},cats().map(c=>h('a',{href:'#c-'+c.id},c.nome))),
@@ -21,10 +21,32 @@ function pinta(){const destaque=d.produtos.find(p=>p.base.length&&p.ativo),y=scr
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('.abas a').forEach(a=>{const s=a.hash==='#'+e.target.id;s?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current');if(s)a.parentNode.scrollTo({left:a.offsetLeft-30,behavior:'smooth'})})}),{rootMargin:'-80px 0px -70% 0px'});$$('.cat').forEach(s=>io.observe(s))}
 const cats=()=>d.categorias.filter(c=>d.produtos.some(p=>p.cat===c.id));
 const linha=p=>{const f=p.base.length?h('div',{class:'ft palco','data-p':p.id},h('div')):p.foto?h('div',{class:'ft'},h('img',{src:p.foto,alt:'',loading:'lazy'})):null;return h('button',{class:'prod'+(f?'':' semfoto'),disabled:!p.ativo,onclick:()=>produto(p)},h('span',{},h('h3',{},p.nome),p.desc&&h('p',{},p.desc),h('span',{class:'pr'},p.ativo?aPartir(p):'Acabou por hoje')),f)};
+/* visual escuro */
+let girando=0;
+function pintaNoite(){const destaque=d.produtos.find(p=>p.base.length&&p.ativo),comFoto=!destaque&&d.produtos.find(p=>p.foto&&p.ativo),y=scrollY,cs=cats();app.replaceChildren(
+  h('header',{class:'capa'+(destaque||comFoto?'':' sem')},
+    h('div',{class:'topo'},d.logo&&h('img',{src:d.logo,alt:''}),h('b',{},d.nome),h('span',{class:d.aberta?'on':'off'},d.aberta?'Aberto agora':d.abre?'Abre '+d.abre:'Fechado')),
+    h('div',{class:'dizer'},h('h1',{},d.frase||d.nome),h('button',{class:'bt',onclick:()=>cs.length&&vai(cs[0].id)},'Ver o cardápio'),d.entrega.ativa&&d.entrega.tempo&&h('p',{},'Entrega em '+d.entrega.tempo)),
+    destaque&&h('div',{class:'palco'},h('div'),h('span',{class:'junto','aria-hidden':'true'})),comFoto&&h('div',{class:'palco chapa'+(recorte(foto(comFoto.foto))?' solta':'')},h('img',{src:foto(comFoto.foto),alt:comFoto.nome}))),
+  h('nav',{class:'abas','aria-label':'Categorias'},cs.map(c=>h('button',{'data-c':c.id,onclick:()=>vai(c.id)},c.nome))),
+  ...cs.map(c=>h('section',{class:'cat',id:'c-'+c.id},h('h2',{},c.nome),h('div',{class:'grade'},d.produtos.filter(p=>p.cat===c.id).map(cartao)))),
+  h('footer',{class:'rodape'},d.endereco&&h('p',{},d.endereco),d.entrega.retirada&&h('p',{},'Também dá para retirar no balcão.'),h('p',{},'Feito com ',h('a',{href:'/',target:'_blank'},'Vai Junto')),L.demo&&h('p',{},'Loja de exemplo: nada aqui é vendido nem cobrado.')));
+  clearTimeout(girando);if(destaque)abertura($('.capa .palco'),destaque);$$('.ft[data-p]').forEach(f=>desenha(f.firstChild,acha(d.produtos,f.dataset.p).base,[],{folga:18,larg:.74}));scrollTo(0,y);barra();
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('.abas button').forEach(a=>{const s='c-'+a.dataset.c===e.target.id;s?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current');if(s)a.parentNode.scrollTo({left:a.offsetLeft-30,behavior:'smooth'})})}),{rootMargin:'-90px 0px -65% 0px'});$$('.cat').forEach(s=>io.observe(s))}
+const vai=id=>$('#c-'+id).scrollIntoView({behavior:'smooth'});
+/* a abertura já conta a ideia: o lanche abre, um adicional espera no ar e entra */
+function abertura(pal,p){const el=pal.firstChild,tag=$('.junto',pal),ops=p.grupos.flatMap(i=>acha(d.grupos,i)?.opcoes||[]).filter(o=>o.ativo&&o.camada&&!p.base.includes(o.camada)).slice(0,3),W=Math.min(pal.clientWidth*.86,(pal.clientHeight-30)/1.52),o=x=>({alt:p.nome,maxW:W,larg:1,folga:0,vao:.15,...x});desenha(el,p.base,[],o());
+  if(!ops.length||matchMedia('(prefers-reduced-motion:reduce)').matches)return;let n=0;const passo=(f,t)=>girando=setTimeout(()=>{if(!pal.isConnected)return;if(document.hidden||scrollY>pal.offsetTop+pal.clientHeight||$('dialog[open]'))return passo(f,1200);f()},t);
+  const espera=()=>{const a=ops[n%ops.length];desenha(el,p.base,[],o({pendente:a.camada}));tag.textContent='+ '+a.nome;const c=el.querySelector('.noar');tag.style.bottom=`calc(${c?c.style.getPropertyValue('--y'):.6}*${W}px + ${W*.14}px)`;tag.classList.add('ve');passo(entra,2300)},entra=()=>{tag.classList.remove('ve');desenha(el,p.base,[ops[n%ops.length].camada],o());passo(limpa,2000)},limpa=()=>{n++;desenha(el,p.base,[],o());passo(espera,1100)};passo(espera,1500)}
+/* no escuro, as fotos de exemplo entram recortadas */
+const foto=f=>escuro(d)?f.replace(/^\/f\/(batata|aneis|refri|shake)\.webp$/,'/f/r-$1.webp'):f;
+const recorte=f=>/(^|\/)r-/.test(f);
+const cartao=p=>{const f=p.base.length?h('span',{class:'ft palco','data-p':p.id},h('div')):p.foto?h('span',{class:'ft'+(recorte(foto(p.foto))?' solta':'')},h('img',{src:foto(p.foto),alt:'',loading:'lazy'})):null;return h('button',{class:'prod'+(f?'':' semfoto'),disabled:!p.ativo,onclick:()=>produto(p)},f,h('span',{class:'tx'},h('h3',{},p.nome),p.desc&&h('p',{},p.desc)),h('span',{class:'pr'},h('b',{},p.ativo?aPartir(p):'Acabou por hoje'),p.ativo&&h('i',{'aria-hidden':'true'},MAIS())))};
+const MAIS=()=>{const s=h('span');s.innerHTML='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>';return s.firstChild};
 function barra(){$('.barra')?.remove();if(!sac.length)return;app.append(h('div',{class:'barra'},h('button',{class:'bt',onclick:paraSacola},h('span',{},`Ver sacola (${itens()})`),h('span',{},reais(soma())))))}
 
 function produto(p){const it={p:p.id,q:1,ops:{},obs:''};for(const g of p.grupos.map(i=>acha(d.grupos,i)))if(g?.min===1&&g.max===1&&g.opcoes.filter(o=>o.ativo).length===1)it.ops[g.opcoes.find(o=>o.ativo).id]=1;
-  const tem=p.base.length||p.foto,pal=h('div',{class:'palco'},p.base.length?h('div'):p.foto?h('img',{class:'foto',src:p.foto,alt:p.nome}):null),bt=h('button',{class:'bt',onclick:poe}),rola=h('div',{class:'rola'}),q=passo(()=>it.q,v=>{it.q=v;preco()},1,50,p.nome);
+  const tem=p.base.length||p.foto,pal=h('div',{class:'palco'},p.base.length?h('div'):p.foto?h('img',{class:'foto'+(recorte(foto(p.foto))?' solta':''),src:foto(p.foto),alt:p.nome}):null),bt=h('button',{class:'bt',onclick:poe}),rola=h('div',{class:'rola'}),q=passo(()=>it.q,v=>{it.q=v;preco()},1,50,p.nome);
   const x=abreD('',h('button',{class:'fecha','aria-label':'Voltar ao cardápio',onclick:()=>x.close()},X()),h('div',{class:'folha'+(tem?'':' curta')},pal,rola,h('div',{class:'pe'},q,bt)));
   const cena=()=>p.base.length&&desenha(pal.firstChild,p.base,camadas(d,it.ops),{alt:p.nome,maxW:300});
   const preco=()=>{let t;try{t=confere(d,it).total}catch{t=null;const falta=falto();bt.replaceChildren(h('span',{},falta?'Falta escolher':'Indisponível'));bt.dataset.falta=1;return}delete bt.dataset.falta;bt.replaceChildren(h('span',{},'Colocar'),h('span',{},reais(t)))};
@@ -44,7 +66,7 @@ const pinta0=()=>barra();
 function passo(le,muda,min,max,nome){const mx=()=>typeof max==='function'?max():max,b=h('b',{'aria-live':'polite'}),me=h('button',{type:'button','aria-label':'Tirar um: '+nome,onclick:()=>{muda(le()-1);s.acerta()}},'−'),ma=h('button',{type:'button',class:'mais','aria-label':'Mais um: '+nome,onclick:()=>{muda(le()+1);s.acerta()}},'+'),s=h('div',{class:'passo'},me,b,ma);s.acerta=()=>{const v=le();b.textContent=v;b.style.visibility=me.style.visibility=v||min?'':'hidden';me.disabled=v<=min;ma.disabled=v>=mx()};s.acerta();return s}
 
 /* a pergunta que o cardápio nunca esquece: devolve true, false ou null (fechou) */
-function pergunta(x,o,ctx){return new Promise(ok=>{try{$('#avisa')?.hidePopover()}catch{}const nome=o.nome.toLowerCase().replace(/^borda /,'borda '),tem=ctx?.base?.length&&o.camada,pal=h('div',{class:'palco'},tem?h('div'):o.foto?h('img',{class:'lado',src:o.foto,alt:''}):null);
+function pergunta(x,o,ctx){return new Promise(ok=>{try{$('#avisa')?.hidePopover()}catch{}const nome=o.nome.toLowerCase().replace(/^borda /,'borda '),tem=ctx?.base?.length&&o.camada,pal=h('div',{class:'palco'},tem?h('div'):o.foto?h('img',{class:'lado'+(recorte(foto(o.foto))?' solta':''),src:foto(o.foto),alt:''}):null);
   const fim=async v=>{if(v&&tem){$('.resp',t).firstChild.classList.add('ido');desenha(pal.firstChild,ctx.base,[...camadas(d,ctx.ops),o.camada],{maxW:330});$('h2',t).textContent='Foi junto.';$('.fala p',t).textContent='';await new Promise(r=>setTimeout(r,850))}x.removeEventListener('close',sai);t.remove();for(const f of esc)f.hidden=false;ok(v)},sai=()=>{t.remove();ok(null)};
   const t=h('div',{class:'pergunta'},pal,h('div',{class:'fala'},h('h2',{},o.pergunta||`Vai ${nome} junto?`),h('p',{},o.desc||(tem?'Entra agora no seu lanche.':'Dá tempo de colocar.'))),h('div',{class:'resp'},h('button',{class:'bt leve',onclick:()=>fim(false)},'Hoje não'),h('button',{class:'bt',onclick:()=>fim(true)},'Vai, + '+reais(o.preco))));
   const esc=[...x.children];for(const f of esc)f.hidden=true;x.append(t);x.addEventListener('close',sai,{once:true});if(tem)desenha(pal.firstChild,ctx.base,camadas(d,ctx.ops),{pendente:o.camada,alt:`Lanche aberto, esperando ${nome}`,maxW:330});$('.resp .bt:last-child',t).focus({preventScroll:true})})}

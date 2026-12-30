@@ -1,10 +1,10 @@
 import{pilha,CAMADAS}from'./regras.js';import{h}from'./base.js';
 const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* desenha o lanche e anima só o que mudou. pendente = camada que ainda está no ar, com o pão aberto */
-export function desenha(el,base,extras=[],{pendente='',alt='',maxW=300,folga=48,larg=.8}={}){
+export function desenha(el,base,extras=[],{pendente='',alt='',maxW=300,folga=48,larg=.8,vao=.3}={}){
   el.classList.add('pilha');const semP=pilha(base,extras),tudo=pendente?pilha(base,[...extras,pendente]):semP;let ip=-1;
   if(pendente){const ant=new Map();semP.l.forEach(x=>ant.set(x.c,(ant.get(x.c)||0)+1));for(let i=tudo.l.length-1;i>=0;i--)if(tudo.l[i].c===pendente){ip=i;break}}
-  const vao=.3,alt2=tudo.h+(ip>=0?vao*2-.05:0),P=el.parentElement,H=P.clientHeight-folga,W=Math.min(maxW,P.clientWidth*larg,H/alt2);
+  const alt2=tudo.h+(ip>=0?vao*2-.05:0),P=el.parentElement,H=P.clientHeight-folga,W=Math.min(maxW,P.clientWidth*larg,H/alt2);
   if(!el.firstChild)el.append(h('div',{class:'sombra'}));el.style.setProperty('--w',W+'px');if(alt){el.setAttribute('role','img');el.setAttribute('aria-label',alt)}
   const usados=new Set(),primeira=!el.dataset.ok;
   tudo.l.forEach((k,i)=>{let e=[...el.children].find(x=>x.dataset.k===k.chave);const novo=!e;if(novo){e=h('img',{src:`/f/c-${k.c}.webp`,alt:'',draggable:'false'});e.dataset.k=k.chave;el.append(e)}

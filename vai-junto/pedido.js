@@ -1,8 +1,8 @@
-import{$,h,api,guarda,avisa,veste}from'./base.js';import{reais,STATUS,PAGAR}from'./regras.js';
+import{$,h,api,guarda,avisa,vesteLoja}from'./base.js';import{reais,STATUS,PAGAR}from'./regras.js';
 const chave=location.pathname.split('/').filter(Boolean)[1]||'',app=$('#app');let ant='';
 const TIT={novo:'Pedido enviado',preparo:'Está sendo feito',saiu:'Saiu para entrega',pronto:'Pode buscar',entregue:'Bom apetite!',cancelado:'Pedido cancelado'};
 async function busca(){let r;try{r=await api('pedido',{chave})}catch(e){if(!ant)app.replaceChildren(h('p',{class:'espera'},e.message));return}const s=JSON.stringify(r);if(s===ant)return;ant=s;pinta(r)}
-function pinta({loja,pedido:p}){const d=loja.dados,m=guarda.le('vj:msg:'+chave),passos=['novo','preparo',p.tipo==='entrega'?'saiu':'pronto','entregue'],n=passos.indexOf(p.status);veste(d.cor);document.title=`Pedido ${p.numero}, ${d.nome}`;
+function pinta({loja,pedido:p}){const d=loja.dados,m=guarda.le('vj:msg:'+chave),passos=['novo','preparo',p.tipo==='entrega'?'saiu':'pronto','entregue'],n=passos.indexOf(p.status);vesteLoja(d);document.title=`Pedido ${p.numero}, ${d.nome}`;
   const link=m?.whats?`https://wa.me/55${m.whats}?text=${encodeURIComponent(m.texto)}`:'';
   app.replaceChildren(h('header',{class:'alto'},h('p',{},`${d.nome}, pedido nº ${p.numero}`),h('h1',{},TIT[p.status]),h('p',{},p.status==='novo'?'Agora a loja confere e começa a fazer.':p.status==='preparo'&&d.entrega.tempo&&p.tipo==='entrega'?'Previsão da loja: '+d.entrega.tempo:p.tipo==='entrega'?`${p.endereco}, ${p.bairro}`:d.endereco)),
   link&&p.status==='novo'?h('section',{},h('a',{class:'bt cheio',href:link,target:'_blank',rel:'noopener'},'Avisar a loja no WhatsApp'),h('p',{class:'nota'},'A mensagem já vai escrita. É só enviar.')):'',
