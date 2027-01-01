@@ -1,0 +1,21 @@
+/* Cartão da Barbearia do Smith: azul-petróleo e prata da logo */
+@font-face{font-family:Stint;src:url(/f/stint.woff2) format('woff2');font-display:block}
+.smith{position:relative;container-type:inline-size;color:#E9ECEA;border-radius:14px;padding:0;overflow:hidden;isolation:isolate;
+background:linear-gradient(104deg,transparent 46%,#ffffff0d 46.2% 58%,transparent 58.2% 63%,#ffffff08 63.2% 67%,transparent 67.2%),radial-gradient(90% 46% at 50% 24%,#4b5d6f,#33414f 55%,transparent),linear-gradient(#2f3c49,#222c37);
+box-shadow:0 0 0 1px #0d131a,inset 0 1px 0 #8b99a6,inset 0 0 0 1px #ffffff1c,0 24px 50px -14px #000b}
+.smith>*{display:block;margin-inline:auto}.smith svg{overflow:visible}
+.smith .logo{width:72%;height:auto;margin-top:6%;filter:drop-shadow(0 3px 2px #0b1118cc) drop-shadow(0 10px 12px #0b111880)}
+.smith .navs{width:88%;margin-top:6%}.smith .faixa-s{width:92%;margin-top:4%}
+.smith .cabo,.smith .lam{transition:transform .75s cubic-bezier(.3,1.35,.5,1)}
+.smith .nv .cheia{opacity:0;transition:opacity .2s}.smith .nv.on .cheia{opacity:1}.smith .nv.on .vaz{opacity:0}
+.smith .nv.on .cabo{transform:rotate(17deg)}.smith .nv.on .lam{transform:rotate(-20deg)}
+.smith .nv.on{filter:drop-shadow(0 2px 1.5px #0b1118cc)}
+.smith .nv.novo .cabo{animation:cabo .9s .25s cubic-bezier(.3,1.35,.5,1) backwards}.smith .nv.novo .lam{animation:lam .9s .25s cubic-bezier(.3,1.35,.5,1) backwards}
+.smith .nv .fio{opacity:0}.smith .nv.novo .fio{animation:fio .7s .95s ease-out}
+@keyframes cabo{from{transform:rotate(0)}}@keyframes lam{from{transform:rotate(0)}}@keyframes fio{0%{opacity:0;transform:scale(.2) rotate(0)}40%{opacity:1}100%{opacity:0;transform:scale(1.5) rotate(50deg)}}
+.smith .metal{clip-path:inset(-20% 100% -20% 0)}.smith.cheio .metal{clip-path:inset(-20% -5% -20% -5%)}.smith.cheio .oca{opacity:0}
+.smith.cheio.agora .metal{animation:abre 1.1s 1s cubic-bezier(.6,0,.2,1) backwards}.smith.cheio.agora .oca{animation:some .2s 1.9s backwards}
+@keyframes abre{from{clip-path:inset(-20% 50% -20% 50%)}}@keyframes some{from{opacity:1}}
+.smith .pe-s{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:3.5%;padding:3.2cqw 6cqw 3.6cqw;background:#18202966;border-top:1px solid #ffffff1f;font:500 max(15px,4.3cqw)/1.25 Barlow,system-ui,sans-serif}
+.smith .pe-s span:first-child{overflow-wrap:anywhere}.smith .pe-s span:last-child{flex:none;font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:reduce){.smith *{animation:none!important;transition:none!important}}
