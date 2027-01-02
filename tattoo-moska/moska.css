@@ -1,0 +1,23 @@
+/* Cartão da Tattoo Moska: preto, ouro e branco da logo, violeta do decalque */
+@font-face{font-family:Changa;src:url(/f/changa.woff2) format('woff2');font-display:block}
+@font-face{font-family:Saira;src:url(/f/saira.woff2) format('woff2');font-weight:100 900;font-display:swap}
+.moska{position:relative;container-type:inline-size;color:#F4EFE4;border-radius:12px;padding:0;overflow:hidden;isolation:isolate;
+background:radial-gradient(58% 32% at 50% 25%,#0b0a09 30%,#0b0a0900),linear-gradient(#0b0a0900 40%,#0b0a0999 58% 82%,#0b0a09 94%),#0b0a09 url(/i/fundo.webp) 42% 12%/150% auto;
+box-shadow:0 0 0 2px #0b0a09,0 0 0 3.5px #d9a739,0 0 0 7px #0b0a09,0 0 0 8px #ece8e0,0 26px 54px -10px #000}
+.moska>*{display:block;margin-inline:auto}.moska>svg{overflow:visible;stroke:none;stroke-width:1;height:auto}.moska svg svg{overflow:hidden;height:100px;width:100px;stroke:none}
+.moska .logo{width:70%;height:auto;margin-top:4%}
+.moska .flash{width:93%;margin-top:3%}.moska .premio{width:94%;margin-top:1%}
+.moska .agu{opacity:0;offset-path:path('M6 20L30 4 6 44 58 2 8 70 84 6 12 92 98 18 30 98 98 46 54 98 98 72 80 99');offset-rotate:0deg}
+.moska .risco{stroke-dasharray:1.02 2;stroke-dashoffset:0;animation:risca 1.9s .35s cubic-bezier(.45,.1,.5,.95) backwards}
+.moska .resto{animation:resto .3s 2.050s backwards}@keyframes resto{from{opacity:0}}
+.moska .off[style]{opacity:0;animation:decalque .3s 2.100s backwards}
+.moska .agu{animation:agulha 1.9s .35s cubic-bezier(.45,.1,.5,.95)}
+@keyframes risca{from{stroke-dashoffset:1.02}}@keyframes decalque{from{opacity:1}}
+@keyframes agulha{0%{opacity:1;offset-distance:0%}97%{opacity:1}100%{opacity:0;offset-distance:100%}}
+.moska .tat{clip-path:inset(-20% 105% -20% -5%)}.moska.cheio .tat{clip-path:inset(-20% -5% -20% -5%)}.moska.cheio .dec{opacity:0}
+.moska.cheio.agora .tat{animation:tatua 1.5s 2.300s cubic-bezier(.5,0,.3,1) backwards}.moska.cheio.agora .dec{animation:decalque .2s 3.700s backwards}
+@keyframes tatua{from{clip-path:inset(-20% 105% -20% -5%)}}
+.moska .pe-m{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:1.5cqw 6cqw 5cqw;font:500 max(15px,4.3cqw)/1.25 Saira,Inter,system-ui,sans-serif}
+.moska .pe-m span:first-child{overflow-wrap:anywhere}.moska .pe-m span:last-child{flex:none;font-variant-numeric:tabular-nums}
+.moska .qr{width:44%;margin:0 auto 6%;background:#fff;border-radius:6px;padding:2%}.moska .qr svg{display:block;width:100%}
+@media(prefers-reduced-motion:reduce){.moska *{animation:none!important;transition:none!important}}
