@@ -1,21 +1,26 @@
 // Cartão da Tattoo Moska. cartaoMoska({nome, premio, meta, pontos, novo, qr}) devolve o HTML do cartão.
-// Cada sessão tatua um desenho: o decalque violeta vira gravura em ouro. O último é sempre a mosca; completo, o prêmio é tatuado também.
-// Silhuetas de base: game-icons.net (Lorc, Delapouite e colaboradores), CC BY 3.0, redesenhadas em gravura.
+// Um braço de verdade: a caveira da logo começa no decalque e cada sessão tatua mais um pedaço dela.
+// Tatuagens em volta: silhuetas de game-icons.net (Lorc, Delapouite e colaboradores), CC BY 3.0, redesenhadas em gravura.
 const cartaoMoska=(()=>{
 const e=t=>String(t??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
-const RISCO='M6 20L30 4 6 44 58 2 8 70 84 6 12 92 98 18 30 98 98 46 54 98 98 72 80 99';
-const AGULHA='<g class="agu"><path d="M0 0 2.200-9H3.800L5-26 9-27 15-52 27-49 21-24 24-22 8-8 6-9Z" transform="rotate(14)" fill="#f4f1ea" stroke="#0b0a09" stroke-width="1.800"/><path d="M10-28 15-51 27-48.500 21-24Z" transform="rotate(14)" fill="#26221c"/><path d="M13.500-41 14.600-46 25.600-43.500 24.400-38.500Z" transform="rotate(14)" fill="#e3b043"/></g>';
+const Y0=132,Y1=592,az=i=>{const v=Math.sin(i*127.1+3.7)*43758.5;return v-Math.floor(v)};
 let n=0;
-const des=(k,x,y,c,id)=>{const i=`<svg x="0" y="0" width="100" height="100" viewBox="${k%5*216} ${Math.floor(k/5)*216} 216 216">`,f=(s,o='')=>`<g class="${s}" ${o}>${i}<image href="/i/${s}.webp" width="1080" height="864"/></svg></g>`;
-return`<g transform="translate(${x} ${y})">${c?f('on',c>1?`mask="url(#${id})"`:''):''}${c!==1?f('off',c>1?'style="--some:1"':''):''}${c>1?`<mask id="${id}" maskUnits="userSpaceOnUse" x="-5" y="-5" width="110" height="110"><path class="risco" pathLength="1" d="${RISCO}" fill="none" stroke="#fff" stroke-width="25" stroke-linejoin="round" stroke-linecap="round"/><rect class="resto" x="-5" y="-5" width="110" height="110" fill="#fff"/></mask>${AGULHA}`:''}</g>`};
-function premioSvg(t,id){const T=t.toUpperCase(),tam=Math.min(56,322/(T.length*.53)),y=46+tam*.34,
-x=(a,s='')=>`<text x="180" y="${y.toFixed(1)}" text-anchor="middle" font-family="Changa" font-size="${tam.toFixed(1)}" stroke-linejoin="round" ${a}>${e(T)}${s}</text>`;
-return`<svg class="premio" viewBox="0 0 360 92" role="img" aria-label="Prêmio: ${e(t)}"><defs><pattern id="${id}o" patternUnits="userSpaceOnUse" width="360" height="92"><image href="/i/ouro.webp" width="360" height="92" preserveAspectRatio="none"/></pattern></defs>
-<g class="dec">${x('fill="#0b0a09cc" stroke="#0b0a09" stroke-width="9"')}${x('fill="#9b86ff26" stroke="#a594ff" stroke-width="1.700"')}</g>
-<g class="tat">${x('fill="#fff" stroke="#ece8e0" stroke-width="14"')}${x('fill="#0b0a09" stroke="#0b0a09" stroke-width="11"')}${x(`fill="url(#${id}o)" stroke="#ffe9a6" stroke-width="1"`)}</g></svg>`}
-return({nome,premio,meta,pontos,novo=0,qr=''})=>{
-const u='mk'+ ++n,p=Math.min(pontos,meta),col=meta<=5?meta:meta<=12?Math.ceil(meta/2):Math.ceil(meta/3),lin=Math.ceil(meta/col),P=112;let s='',ult='';
-for(let i=0;i<meta;i++){const l=Math.floor(i/col),q=l===lin-1?meta-l*col:col,nv=novo&&i>=p-novo&&i<p,d=des(i===meta-1?19:i%19,i%col*P+6+(col-q)*P/2,l*P+6,i<p?nv?2:1:0,u+'_'+i);nv?ult+=d:s+=d}
-return`<article class="moska${p>=meta?' cheio':''}${novo?' agora':''}" aria-label="Cartão fidelidade da Tattoo Moska: ${p} de ${meta} sessões"><img class="logo" src="/i/logo.webp" width="860" height="924" alt="Tattoo Moska">
-<svg class="flash" viewBox="0 0 ${col*P} ${lin*P}" aria-hidden="true">${s}${ult}</svg>${premioSvg(premio,u)}<div class="pe-m"><span>${e(nome)}</span><span>${p} de ${meta} sessões</span></div>${qr?`<div class="qr">${qr}</div>`:''}</article>`}
+// beirada do que já foi tatuado: riscos soltos de sombreamento, não uma linha reta
+const borda=y=>{let d='';for(let x=800,i=0;x>=100;x-=13,i++)d+=`L${x} ${(y+(i%2?-4-az(i+y)*16:6+az(i+y)*26)).toFixed(1)}`;return d};
+const feito=(k,m)=>k<=0?'':k>=m?'M100 80H820V660H100Z':`M100 80H800${borda(Y0+(Y1-Y0)*k/m)}Z`;
+const vaivem=(a,b)=>{let d='M180 '+(a-10).toFixed(0);const q=Math.max(5,Math.round((b-a)/11)|1);for(let i=0;i<=q*2;i++)d+=`L${i%2?745:165} ${(a-10+(b-a+34)*i/(q*2)).toFixed(0)}`;return d};
+return({nome,premio,meta,pontos,novo=0,qr='',parada=0})=>{
+const u='mk'+ ++n,p=Math.min(pontos,meta),de=novo?Math.max(0,p-novo):p,y=k=>Y0+(Y1-Y0)*k/meta,T=String(premio).toUpperCase(),tam=Math.min(122,820/(T.length*.55)),z=novo?vaivem(y(de),y(p)):'';
+const passo=(860-(meta-1)*10)/meta,tr=Array.from({length:meta},(_,i)=>`<rect class="${i<p?'ok':''}${i>=de&&i<p?' nv':''}" x="${(70+i*(passo+10)).toFixed(1)}" y="1362" width="${passo.toFixed(1)}" height="12" rx="2"/>`).join('');
+return`<article class="moska${p>=meta?' cheio':''}${novo?' agora':''}" aria-label="Cartão fidelidade da Tattoo Moska: ${p} de ${meta} sessões. Prêmio: ${e(premio)}">
+<svg viewBox="0 0 1000 1500" aria-hidden="true"><defs><filter id="${u}f" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="5"/></filter>
+<linearGradient id="${u}g" x1="0" y1="0" x2="1" y2=".5"><stop stop-color="#c98a1e"/><stop offset=".28" stop-color="#ffe596"/><stop offset=".5" stop-color="#d1942a"/><stop offset=".74" stop-color="#fff0b8"/><stop offset="1" stop-color="#b87a17"/></linearGradient>
+<linearGradient id="${u}s" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#080706" stop-opacity="0"/><stop offset=".62" stop-color="#080706" stop-opacity=".93"/><stop offset="1" stop-color="#080706"/></linearGradient>
+<mask id="${u}m" maskUnits="userSpaceOnUse" x="100" y="80" width="720" height="580"><g filter="url(#${u}f)" fill="#fff"><path d="${feito(de,meta)}"/>${novo?`<path class="todo" d="${feito(p,meta)}"/><path class="risco" pathLength="1" d="${z}" fill="none" stroke="#fff" stroke-width="24" stroke-linejoin="round"/>`:''}</g></mask></defs>
+<image href="/i/braco.webp" width="1000" height="1500"/><image href="/i/caveira.webp" x="110" y="90" width="700" height="550" mask="url(#${u}m)"/>
+<image href="/i/letras.webp" x="105.400" y="560" width="789.200" height="330.400"/>
+<text class="pr" x="500" y="${(958+tam*.36).toFixed(0)}" text-anchor="middle" font-family="Changa" font-size="${tam.toFixed(0)}" fill="url(#${u}g)" stroke="#080706" stroke-width="14" paint-order="stroke" stroke-linejoin="round">${e(T)}</text>
+<rect y="1130" width="1000" height="370" fill="url(#${u}s)"/><g class="tr">${tr}</g>
+${novo||parada?`<g class="maq" style="${novo?`offset-path:path('${z}')`:`transform:translate(${parada}px,${y(p)}px)`}"><image href="/i/maquina.webp" x="-52" y="-690" width="104" height="692" transform="rotate(32)"/></g>`:''}</svg>
+<div class="pe-m"><span>${e(nome)}</span><span>${p} de ${meta} sessões</span></div>${qr?`<div class="qr">${qr}</div>`:''}</article>`}
 })();
